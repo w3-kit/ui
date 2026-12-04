@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { ChainSelector } from "../chain-selector/chain-selector";
 import type { Chain } from "../chain-selector/types";
 import type { BridgeDraft, BridgeRequest, BridgeToken, CrossChainBridgeProps } from "./types";
-import { bridgeDraftError, bridgeTokenKey } from "./utils";
+import { bridgeDraftError, bridgeTokenKey, parseBridgeAmount } from "./utils";
 
 const fieldLabel =
   "mb-1.5 text-xs font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500";
@@ -185,6 +185,15 @@ export function CrossChainBridge({
         event.preventDefault();
         void handleSubmit();
       }}
+      onKeyDown={(event) => {
+        // ChainSelector's search box is inside this form. Enter in that field
+        // would implicitly submit the bridge and send the old destination.
+        // Enter in the amount field is the one keypress that should submit.
+        if (event.key !== "Enter") return;
+        if (!(event.target instanceof HTMLInputElement)) return;
+        if (event.target.id === "cross-chain-bridge-amount") return;
+        event.preventDefault();
+      }}
       aria-busy={busy}
       className={cn(
         "w-full max-w-sm overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950",
@@ -330,7 +339,7 @@ export function CrossChainBridge({
             placeholder="0.00"
             autoComplete="off"
             value={amount}
-            aria-invalid={showProblem && problem === "Enter an amount greater than zero."}
+            aria-invalid={amount.trim() !== "" && parseBridgeAmount(amount) == null}
             onChange={(event) => {
               const next = event.target.value;
               if (next === "" || /^\d*\.?\d*$/.test(next)) setAmount(next);

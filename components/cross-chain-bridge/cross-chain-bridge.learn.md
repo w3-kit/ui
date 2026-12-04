@@ -20,7 +20,7 @@ That system is not this component. Wormhole, Across, CCTP, and a hand-rolled mes
 
 The component never talks to a wallet or an RPC.
 
-- `onChange(draft)` fires when the source, destination, token, or amount changes. Use it to ask your bridge API for a new fee and ETA, then pass the result back as `quote`.
+- `onChange(draft)` fires on mount and whenever the source, destination, token, or amount changes. The first call is the initial quote. Use it to ask your bridge API for a fee and ETA, then pass the result back as `quote`.
 - `onSubmit(request)` fires when the user submits a valid draft. `request` contains the resolved `Chain` objects (so you can read `ecosystem`), the chosen token, and the amount string. Sign and send the bridge transaction here. Reject the promise to show `error.message` above the button.
 - `bridgeDraftError(draft)` is the same check the button uses. Call it yourself if you quote outside the component.
 

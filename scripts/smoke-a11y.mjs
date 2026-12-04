@@ -258,6 +258,65 @@ for (const [label, el] of bridgeCases) {
   }
 }
 
+// Enter in ChainSelector's search box must not implicitly submit the bridge.
+// jsdom does not perform implicit submission, so this asserts the keydown is
+// cancelled. Enter in the amount field stays uncancelled so the form can submit.
+try {
+  const { createRoot } = await import("react-dom/client");
+  const { act } = await import("react");
+  const container = document.createElement("div");
+  document.body.innerHTML = "";
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  let submits = 0;
+  await act(async () => {
+    root.render(
+      React.createElement(CrossChainBridge, {
+        chains,
+        tokens: bridgeTokens,
+        defaultSourceChainId: 1,
+        defaultDestinationChainId: 137,
+        defaultTokenId: "usdc",
+        defaultAmount: "1.25",
+        quote: { fee: "0.0012 ETH", eta: "~2 min" },
+        onSubmit: () => {
+          submits += 1;
+        },
+      }),
+    );
+  });
+  const destination = container.querySelector('[aria-label="Destination chain Polygon"]');
+  if (!destination) throw new Error("destination button missing");
+  await act(async () => {
+    destination.click();
+  });
+  const search = container.querySelector('input[aria-label="Search chains"]');
+  if (!search) throw new Error("chain search missing");
+  const enter = new window.KeyboardEvent("keydown", {
+    key: "Enter",
+    bubbles: true,
+    cancelable: true,
+  });
+  search.dispatchEvent(enter);
+  if (!enter.defaultPrevented) throw new Error("Enter in chain search was not cancelled");
+  if (submits !== 0) throw new Error("chain search submitted the bridge");
+  const amount = container.querySelector("#cross-chain-bridge-amount");
+  const amountEnter = new window.KeyboardEvent("keydown", {
+    key: "Enter",
+    bubbles: true,
+    cancelable: true,
+  });
+  amount.dispatchEvent(amountEnter);
+  if (amountEnter.defaultPrevented) {
+    throw new Error("Enter in the amount field was cancelled");
+  }
+  root.unmount();
+  console.log("[ OK ] chain search Enter does not submit");
+} catch (err) {
+  console.error(`[ERR ] chain search Enter: ${err.stack || err.message}`);
+  allOk = false;
+}
+
 // Verify the form-level components independently. They take props that
 // the public TokenCreate builds, but we test them in isolation because
 // they're the load-bearing ARIA surface.
