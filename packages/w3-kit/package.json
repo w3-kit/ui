@@ -19,6 +19,10 @@
       "types": "./dist/chain-selector.d.ts",
       "import": "./dist/chain-selector.js"
     },
+    "./cross-chain-bridge": {
+      "types": "./dist/cross-chain-bridge.d.ts",
+      "import": "./dist/cross-chain-bridge.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "files": [

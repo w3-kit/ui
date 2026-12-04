@@ -32,3 +32,13 @@ export {
   explorerTxUrl,
   explorerAddressUrl,
 } from "./chain-selector.js";
+
+export { CrossChainBridge, default as CrossChainBridgeDefault } from "./cross-chain-bridge.js";
+export type {
+  CrossChainBridgeProps,
+  BridgeToken,
+  BridgeQuote,
+  BridgeRequest,
+  BridgeDraft,
+} from "./cross-chain-bridge.js";
+export { bridgeDraftError, parseBridgeAmount, bridgeTokenKey } from "./cross-chain-bridge.js";
