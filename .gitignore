@@ -20,6 +20,7 @@ packages/w3-kit/src/lib/
 packages/w3-kit/src/index.ts
 packages/w3-kit/src/chain-selector.ts
 packages/w3-kit/src/token-create.ts
+packages/w3-kit/src/cross-chain-bridge.ts
 
 # Logs
 logs

@@ -8,14 +8,17 @@
 // Input layout (relative to repo root):
 //   registry/w3-kit/chain-selector/{chain-selector.tsx,types.ts,utils.ts}
 //   registry/w3-kit/token-create/{token-create.tsx,...,utils.ts}
+//   registry/w3-kit/cross-chain-bridge/{cross-chain-bridge.tsx,types.ts,utils.ts}
 //
 // Output layout (relative to package root):
 //   src/components/chain-selector/*
 //   src/components/token-create/*
+//   src/components/cross-chain-bridge/*
 //   src/lib/utils.ts   (shim for @/lib/utils)
 //   src/index.ts       (re-exports)
 //   src/chain-selector.ts
 //   src/token-create.ts
+//   src/cross-chain-bridge.ts
 
 import { mkdirSync, copyFileSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -40,7 +43,7 @@ rmSync(DIST_DIR, { recursive: true, force: true });
 // 2) Copy each component folder into src/components/<name> with flattened
 //    relative imports rewritten. We deliberately avoid the rewrite for now —
 //    all cross-component imports already use `../<sibling>` style.
-const COMPONENTS = ["chain-selector", "token-create"];
+const COMPONENTS = ["chain-selector", "token-create", "cross-chain-bridge"];
 
 for (const name of COMPONENTS) {
   const src = join(REGISTRY_DIR, name);
@@ -68,6 +71,10 @@ copyFileSync(join(repoRoot, "lib", "utils.ts"), join(STAGE_DIR, "lib", "utils.ts
 copyFileSync(join(pkgRoot, "src-shim", "index.ts"), join(STAGE_DIR, "index.ts"));
 copyFileSync(join(pkgRoot, "src-shim", "chain-selector.ts"), join(STAGE_DIR, "chain-selector.ts"));
 copyFileSync(join(pkgRoot, "src-shim", "token-create.ts"), join(STAGE_DIR, "token-create.ts"));
+copyFileSync(
+  join(pkgRoot, "src-shim", "cross-chain-bridge.ts"),
+  join(STAGE_DIR, "cross-chain-bridge.ts"),
+);
 
 // 5) Compile. We always run post-process after — partial emits can still be
 //    salvaged for downstream tsx/bundler consumers.

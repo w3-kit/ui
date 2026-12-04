@@ -59,6 +59,47 @@ const ReactDOMServer = (await import("react-dom/server")).default;
 
 const { ChainSelector } = await import("../registry/w3-kit/chain-selector/chain-selector.tsx");
 const { TokenCreate } = await import("../registry/w3-kit/token-create/token-create.tsx");
+const { CrossChainBridge } =
+  await import("../registry/w3-kit/cross-chain-bridge/cross-chain-bridge.tsx");
+const { bridgeDraftError, parseBridgeAmount } =
+  await import("../registry/w3-kit/cross-chain-bridge/utils.ts");
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+assert(parseBridgeAmount("1.5") === 1.5, "parseBridgeAmount accepts 1.5");
+assert(parseBridgeAmount(".5") === 0.5, "parseBridgeAmount accepts .5");
+assert(parseBridgeAmount("0") === null, "parseBridgeAmount rejects 0");
+assert(parseBridgeAmount("1.2.3") === null, "parseBridgeAmount rejects extra dots");
+assert(
+  bridgeDraftError({
+    sourceChainId: 1,
+    destinationChainId: 137,
+    tokenId: "usdc",
+    amount: "1",
+  }) === null,
+  "a complete draft is submittable",
+);
+assert(
+  bridgeDraftError({
+    sourceChainId: 1,
+    destinationChainId: 1,
+    tokenId: "usdc",
+    amount: "1",
+  }) === "Source and destination must differ.",
+  "source and destination must differ",
+);
+assert(
+  bridgeDraftError({
+    sourceChainId: 1,
+    destinationChainId: 137,
+    tokenId: "usdc",
+    amount: "",
+  }) === "Enter an amount greater than zero.",
+  "empty amount is blocked",
+);
+console.log("[ OK ] bridgeDraftError / parseBridgeAmount");
 
 async function runAxe(label) {
   const results = await axe.default.run(globalThis.document, {
@@ -155,6 +196,61 @@ let allOk = true;
 for (const [label, el] of cases) {
   try {
     renderToBody(el);
+    allOk = (await runAxe(label)) && allOk;
+  } catch (err) {
+    console.error(`[ERR ] ${label}: ${err.stack || err.message}`);
+    allOk = false;
+  }
+}
+
+const bridgeTokens = [
+  { id: "usdc", symbol: "USDC", name: "USD Coin", decimals: 6 },
+  { id: "eth", symbol: "ETH", name: "Ether", decimals: 18 },
+];
+
+const bridgeCases = [
+  [
+    "CrossChainBridge (quoted)",
+    React.createElement(CrossChainBridge, {
+      chains,
+      tokens: bridgeTokens,
+      defaultSourceChainId: 1,
+      defaultDestinationChainId: 137,
+      defaultTokenId: "usdc",
+      defaultAmount: "1.25",
+      quote: { fee: "0.0012 ETH", eta: "~2 min" },
+      onSubmit: async () => {},
+    }),
+  ],
+  [
+    "CrossChainBridge (quote pending)",
+    React.createElement(CrossChainBridge, {
+      chains,
+      tokens: bridgeTokens,
+      defaultSourceChainId: 1,
+      defaultDestinationChainId: "mainnet-beta",
+      onSubmit: async () => {},
+    }),
+  ],
+];
+
+for (const [label, el] of bridgeCases) {
+  try {
+    renderToBody(el);
+    const html = globalThis.document.body.innerHTML;
+    const text = globalThis.document.body.textContent || "";
+    if (!html.includes("Swap source and destination")) {
+      throw new Error("missing swap-direction button");
+    }
+    if (!text.includes("Fee") || !text.includes("ETA") || !text.includes("Amount")) {
+      throw new Error("missing fee, ETA, or amount");
+    }
+    if (label.includes("quoted") && (!text.includes("0.0012 ETH") || !text.includes("~2 min"))) {
+      throw new Error("quote was not rendered");
+    }
+    if (label.includes("pending") && !text.includes("Pending")) {
+      throw new Error("pending quote was not rendered");
+    }
     allOk = (await runAxe(label)) && allOk;
   } catch (err) {
     console.error(`[ERR ] ${label}: ${err.stack || err.message}`);

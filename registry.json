@@ -635,6 +635,39 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "cross-chain-bridge",
+      "type": "registry:component",
+      "title": "Cross-Chain Bridge",
+      "description": "Chain-agnostic bridge form: source and destination chains, token, amount, swap direction, and a consumer-supplied fee and ETA.",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/w3-kit/cross-chain-bridge/cross-chain-bridge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/w3-kit/cross-chain-bridge/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/w3-kit/cross-chain-bridge/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/w3-kit/chain-selector/chain-selector.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/w3-kit/chain-selector/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/w3-kit/chain-selector/utils.ts",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
