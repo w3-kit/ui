@@ -16,19 +16,19 @@
     "smoke:a11y": "tsx scripts/smoke-a11y.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.1.17",
-    "@radix-ui/react-progress": "^1.1.10",
-    "@radix-ui/react-select": "^2.3.1",
+    "@radix-ui/react-dialog": "^1.3.2",
+    "@radix-ui/react-progress": "^1.2.2",
+    "@radix-ui/react-select": "^2.4.2",
     "@radix-ui/react-slot": "^1.3.0",
-    "@radix-ui/react-tabs": "^1.1.15",
-    "chart.js": "^4.4.7",
+    "@radix-ui/react-tabs": "^1.2.2",
+    "chart.js": "^4.6.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.21.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.2.7",
     "react-chartjs-2": "^5.3.0",
     "react-dom": "^19.2.7",
-    "tailwind-merge": "^3.6.0",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
@@ -38,14 +38,14 @@
     "@types/react": "^19.2.16",
     "@types/react-dom": "^19.2.3",
     "@w3-kit/config": "^0.2.0",
-    "autoprefixer": "^10.5.4",
-    "eslint": "^10.8.0",
-    "postcss": "^8.5.25",
-    "prettier": "^3.9.6",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10.16.0",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.2",
     "tailwindcss": "^3.4.17",
     "typescript": "^4.9.0",
     "chalk": "^5.3.0",
-    "commander": "^15.0.0"
+    "commander": "^15.1.0"
   },
   "bin": {
     "w3-kit": "./packages/create-w3-kit/dist/index.js"
