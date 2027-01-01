@@ -71,6 +71,14 @@ export const TOKEN_CONFIGS = {
     logoURI: "https://cryptologos.cc/logos/dogecoin-doge-logo.svg?v=040",
     chainId: 1,
   },
+  XNO: {
+    address: "0x...",
+    symbol: "XNO",
+    name: "Nano",
+    decimals: 30,
+    logoURI: "https://cryptologos.cc/logos/nano-xno-logo.svg?v=040",
+    chainId: 1,
+  },
   MATIC: {
     address: "0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0",
     symbol: "MATIC",
